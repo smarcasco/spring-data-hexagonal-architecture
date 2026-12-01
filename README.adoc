@@ -67,3 +67,17 @@ Cada fichero del proyecto está documentado con su capa, tipo de componente y fu
 * `architecture/HexagonalArchitectureTest.java` *(plantilla)*: Test de reglas de dependencias (ArchUnit).
 * `application/service/UserServiceTest.java` *(plantilla)*: Test unitario de casos de uso con puertos simulados.
 * `infrastructure/rest/spring/resources/ResourcesTest.java` *(plantilla)*: Test de integración del adaptador REST.
+
+== Generación de Javadoc
+
+Puedes generar la documentación HTML del proyecto ejecutando el script PowerShell desde la raíz:
+
+```powershell
+.\generate-javadoc.ps1
+```
+
+Opciones disponibles:
+
+* `.\generate-javadoc.ps1 -IncludeTests`: incluye también el Javadoc de `src/test/java`.
+* `.\generate-javadoc.ps1 -Open`: abre automáticamente el `index.html` generado en el navegador.
+
