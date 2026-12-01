@@ -1,3 +1,11 @@
+# ==============================================================================
+# Arquitectura Hexagonal
+# - Capa: Infraestructura (Configuración externa)
+# - Tipo de componente: Fichero de propiedades / Configuración de entorno
+# - Función: Centraliza los parámetros técnicos de conexión a recursos externos
+#   (base de datos H2, dialecto JPA) fuera del código de negocio, permitiendo
+#   cambiar de entorno o motor de persistencia sin modificar el núcleo.
+# ==============================================================================
 spring:
   datasource:
     url: jdbc:h2:mem:testdb

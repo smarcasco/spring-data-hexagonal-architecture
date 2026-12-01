@@ -20,4 +20,50 @@ Get - http://localhost:8080/users/user/{userId}
 
 Post - http://localhost:8080/users
 
+== Estructura de Arquitectura Hexagonal
 
+Cada fichero del proyecto está documentado con su capa, tipo de componente y función dentro de la arquitectura hexagonal. Además, se han incluido elementos plantilla vacíos marcados como *(plantilla)* para mostrar dónde encajarían otros componentes habituales de esta arquitectura.
+
+=== 1. Dominio (`domain`) — Núcleo del negocio
+* `domain/User.java`: Entidad de dominio.
+* `domain/valueobject/UserAddress.java` *(plantilla)*: Objeto de Valor (Value Object).
+* `domain/exception/UserNotFoundException.java` *(plantilla)*: Excepción de dominio.
+* `domain/event/UserCreatedEvent.java` *(plantilla)*: Evento de dominio.
+* `domain/service/UserDomainService.java` *(plantilla)*: Servicio de dominio.
+
+=== 2. Aplicación (`application`) — Casos de uso y puertos
+* `application/service/UserService.java`: Servicio de aplicación / implementación de casos de uso.
+* `application/repository/UserRepository.java`: Puerto de salida de persistencia (Driven Port).
+* `application/port/in/GetUserUseCase.java` *(plantilla)*: Puerto de entrada (Driving Port) de consulta.
+* `application/port/in/CreateUserUseCase.java` *(plantilla)*: Puerto de entrada (Driving Port) de creación.
+* `application/port/out/UserEventPublisher.java` *(plantilla)*: Puerto de salida para publicación de eventos.
+* `application/port/out/UserNotificationPort.java` *(plantilla)*: Puerto de salida para notificaciones externas.
+* `application/command/CreateUserCommand.java` *(plantilla)*: Comando de entrada para casos de uso.
+
+=== 3. Infraestructura (`infrastructure`) — Adaptadores y configuración
+* *Arranque y composición (`infrastructure/config/spring`)*:
+** `SpringBootService.java`: Clase de arranque (Bootstrap).
+** `SpringBootServiceConfig.java`: Composition Root / cableado de beans.
+* *Adaptador de entrada REST (`infrastructure/rest/spring`)*:
+** `resources/Resources.java`: Adaptador primario REST (Controller).
+** `dto/UserDto.java`: DTO de contrato HTTP.
+** `mapper/UserMapper.java`: Mapper DTO ↔ Dominio.
+** `exception/RestExceptionHandler.java` *(plantilla)*: Manejador global de errores HTTP.
+* *Adaptador de salida Persistencia JPA (`infrastructure/db/springdata`)*:
+** `repository/UserDboRepository.java`: Adaptador secundario de persistencia (implementa `UserRepository`).
+** `repository/SpringDataUserRepository.java`: Repositorio técnico Spring Data JPA.
+** `dbo/UserEntity.java`: Entidad JPA / DBO.
+** `mapper/UserEntityMapper.java`: Mapper DBO ↔ Dominio.
+** `config/SpringDataConfig.java`: Configuración tecnológica de Spring Data JPA.
+* *Otros adaptadores posibles*:
+** `infrastructure/messaging/consumer/UserEventConsumer.java` *(plantilla)*: Adaptador de entrada de mensajería.
+** `infrastructure/messaging/producer/UserEventPublisherAdapter.java` *(plantilla)*: Adaptador de salida de mensajería.
+** `infrastructure/client/notification/EmailNotificationAdapter.java` *(plantilla)*: Adaptador de salida de notificaciones (cliente externo).
+** `infrastructure/cache/UserCacheAdapter.java` *(plantilla)*: Adaptador de salida de caché.
+* *Configuración externa*:
+** `src/main/resources/properties.yml`: Propiedades de entorno y datasource.
+
+=== 4. Pruebas (`src/test`)
+* `architecture/HexagonalArchitectureTest.java` *(plantilla)*: Test de reglas de dependencias (ArchUnit).
+* `application/service/UserServiceTest.java` *(plantilla)*: Test unitario de casos de uso con puertos simulados.
+* `infrastructure/rest/spring/resources/ResourcesTest.java` *(plantilla)*: Test de integración del adaptador REST.

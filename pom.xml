@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Arquitectura Hexagonal
+  - Capa: Transversal / Gestión de proyecto y dependencias (Build)
+  - Tipo de componente: Descriptor de proyecto Maven (POM)
+  - Función: Define el ciclo de compilación y las dependencias tecnológicas
+    (Spring Web para el adaptador REST, Spring Data JPA y H2 para el adaptador
+    de persistencia, MapStruct para mappers, Lombok). En proyectos más grandes,
+    suele dividirse en submódulos Maven (domain, application, infrastructure)
+    para garantizar en tiempo de compilación las reglas de dependencia del hexágono.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
